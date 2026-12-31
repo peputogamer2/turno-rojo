@@ -261,4 +261,29 @@ const CARDS = [
 		["Priorizar equipos de precisión",{"jp":19,"au":13,"prod":9,"caja":-10},"Llegan máquinas para las fábricas y se desplazan los pedidos de combustible.",""],
 		["Reducir el consumo de petróleo",{"social":9,"prod":-5,"caja":-5,"cl":8},"Se electrifican las primeras rutas. El costo de la transición aparece en la producción anual.",""],
 	]],
+	[3,"AUTORIDAD CIVIL","Una declaración de los mandos","Un grupo de oficiales cuestiona en público la validez de las últimas elecciones. La oposición pide una sesión extraordinaria.","militar",[
+		["Convocar al Congreso",{"civil":12,"pacto":7,"caja":-5},"La oposición y el gobierno firman una declaración en defensa del orden constitucional.",""],
+		["Pedir una revisión judicial",{"civil":7,"pol":-4,"org":-3},"El tribunal admite la causa. Las bases cuestionan la demora.",""],
+		["Mantener la agenda sin cambios",{"social":8,"civil":-15,"pol":8},"Avanza la reforma y crece el desacato a la autoridad civil.",""],
+	]],
+	[3,"PRESIÓN EMPRESARIAL","Las bodegas cerradas","Una asociación de mayoristas suspende los despachos. Las tiendas de barrio avisan que quedan provisiones para tres días.","paro",[
+		["Negociar una garantía de pago",{"empresa":-14,"caja":-9,"prod":6},"Las entregas se reanudan a cambio de garantías públicas.",""],
+		["Recurrir a cooperativas",{"social":7,"prod":-4,"voz":6,"infl":6},"Las cooperativas cubren solo parte de las rutas y los precios suben.",""],
+		["Abrir una mediación regional",{"pacto":5,"empresa":-6,"bien":-4},"La espera encarece la comida esta semana.",""],
+	]],
+	[3,"COALICIÓN","El voto que falta","El ala agraria de tu coalición amenaza con votar en contra de la reforma si el Estado no cubre la cosecha.","democracia",[
+		["Asegurar la cosecha",{"pacto":9,"caja":-10,"prod":6},"El bloque agrario respalda la ley en ambas cámaras.",""],
+		["Aplazar la medida",{"pacto":5,"empresa":-5,"org":-5},"Conservas la mayoría. Los delegados sindicales abandonan la sesión.",""],
+		["Mantener el calendario",{"org":6,"pacto":-10,"pol":6},"Las bases mantienen su apoyo. Varios senadores pasan a la oposición.",""],
+	]],
+	[2,"FAMILIA","La mesa del domingo","Tu hermano lleva un año cuidando a tu madre. La campaña nacional te deja un solo fin de semana libre antes del debate.","",[
+		["Volver a casa",{"animo":12,"ahorro":-5,"red":-8},"Mi hermano descansó y volví a compartir una tarde con mi madre.",""],
+		["Repartir los gastos del cuidado",{"ahorro":-9,"animo":5,"org":4},"Pudimos pagar un relevo a tiempo. Mis cuentas quedan más ajustadas.",""],
+		["Seguir con la campaña",{"ap":6,"animo":-9,"fatiga":6},"Gané el debate. Mi hermano no respondió al teléfono.",""],
+	]],
+	[1,"TRABAJO","Una firma en el contrato","Te ofrecen trabajo estable fuera de la ciudad. Tendrías que pasar las tardes en carretera.","",[
+		["Aceptar el traslado",{"ahorro":18,"salud":-4,"org":-4},"Ahora tengo un ingreso seguro. Leon preside las reuniones entre semana.",""],
+		["Pedir menos horas",{"ahorro":5,"org":5,"animo":4},"Conservo las tardes para las asambleas.",""],
+		["Seguir en el barrio",{"ap":7,"Mara":8,"ahorro":-4},"Mara y yo reabrimos el local de la asociación de vecinos.",""],
+	]],
 ]

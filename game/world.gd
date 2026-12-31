@@ -84,12 +84,27 @@ const MAP = [
 	["TN",11,-14],["TX",40,-8],["UT",6,-17],["VT",3,15],["VA",13,2],["WA",12,8],["WV",4,-17],
 	["WI",10,0],["WY",3,-22]
 ]
-static func election(s,shock=0):
-	var score=clampf(14.0+0.50*s.ap+0.19*s.org+0.05*s.red-0.12*s.der-0.085*s.pol+shock,10,85)
+# Reparto 2024–28 constante. Los sesgos por territorio y por distrito son parámetros lúdicos.
+static func tally(score,s,noise={}):
 	var votes=0
 	var won=[]
+	var close=[]
+	var result={}
 	for region in MAP:
-		if score+region[2]>=50:
-			votes+=region[1]
-			won.append(region[0])
-	return [votes,won,roundi(score)]
+		var ab=region[0]
+		var bonus=s.get("zone"+str(preload("res://game/life.gd").region_of(ab)),0)
+		var local=score+region[2]+bonus+noise.get(ab,0)
+		var count=region[1] if local>=50 else 0
+		if ab in ["ME","NE"]:
+			count=2 if local>=50 else 0
+			for offset in ([6,-6] if ab=="ME" else [-1,9,-8]):
+				if local+offset>=50:count+=1
+		if absf(local-50)<=3:close.append(ab)
+		votes+=count
+		result[ab]=count
+		if count>0:won.append(ab)
+	return [votes,won,roundi(score),close,result]
+
+static func election(s,shock=0,noise={}):
+	var score=clampf(14.0+0.50*s.ap+0.19*s.org+0.05*s.red-0.12*s.der-0.085*s.pol+shock,10,85)
+	return tally(score,s,noise)
